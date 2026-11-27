@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #fff7f9;
+  --bg-soft: #ffeef2;
+  --pink-light: #ffd6e0;
+  --pink-medium: #f7a8b8;
+  --rose-primary: #d95d78;
+  --rose-dark: #8c2f45;
+  --text-main: #4a2530;
+  --text-muted: #855a66;
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 214, 224, 0.85);
+  --shadow-soft: 0 18px 45px rgba(217, 93, 120, 0.12);
+  --shadow-hover: 0 25px 55px rgba(217, 93, 120, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand-font {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.app-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Orqa fondagi nejno-rozoviy motion sharlar */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 14s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #ffc2d1 0%, rgba(255, 194, 209, 0) 70%);
+  top: -100px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #ffe0e9 0%, rgba(255, 224, 233, 0) 70%);
+  bottom: 5%;
+  right: -120px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #f9bec7 0%, rgba(249, 190, 199, 0) 70%);
+  top: 45%;
+  left: 35%;
+  opacity: 0.55;
+  animation-delay: -9s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(35px, -40px) scale(1.08);
+  }
+  100% {
+    transform: translate(-25px, 30px) scale(0.95);
+  }
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 110px 24px 60px;
+}
+
+/* Umumiy Motion Animatsiya Klasslari */
+@keyframes fadeUpMotion {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: fadeUpMotion 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Modal (Gul haqida batafsil ma'lumot oynasi) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 37, 48, 0.35);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fadeInBg 0.3s ease;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.flower-modal {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  background: rgba(255, 250, 251, 0.94);
+  border: 1.5px solid var(--pink-light);
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: 0 30px 70px rgba(140, 47, 69, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.animate-modal {
+  animation: modalPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--pink-light);
+  background: #fff;
+  color: var(--rose-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  background: var(--rose-primary);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.modal-img-box {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 390px;
+  box-shadow: var(--shadow-soft);
+}
+
+.modal-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.modal-img-box:hover img {
+  transform: scale(1.06);
+}
+
+.modal-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--rose-dark);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.modal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-details h2 {
+  font-size: 2.1rem;
+  color: var(--rose-dark);
+  line-height: 1.15;
+}
+
+.fav-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--pink-light);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.fav-circle-btn:hover {
+  transform: scale(1.12);
+  background: var(--bg-soft);
+}
+
+.modal-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rose-primary);
+  margin: 10px 0 16px;
+}
+
+.modal-description {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 22px;
+}
+
+.modal-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-soft);
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--pink-light);
+}
+
+.info-icon {
+  color: var(--rose-primary);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.info-mini-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--rose-dark);
+}
+
+.info-mini-card span {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-img-box {
+    height: 260px;
+  }
+  .flower-modal {
+    padding: 22px;
+  }
+}

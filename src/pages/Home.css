@@ -1,0 +1,336 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 48px;
+  padding-top: 12px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--pink-light);
+  color: var(--rose-primary);
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  color: var(--rose-dark);
+  margin-bottom: 20px;
+}
+
+.hero-title span {
+  font-style: italic;
+  color: var(--rose-primary);
+  background: linear-gradient(120deg, #d95d78, #f2849e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 42px;
+}
+
+.btn-primary-rose {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #e56b86, #d95d78);
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  box-shadow: 0 14px 30px rgba(217, 93, 120, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary-rose:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(217, 93, 120, 0.42);
+}
+
+.btn-glass-rose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--pink-light);
+  color: var(--rose-dark);
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.btn-glass-rose:hover {
+  background: #fff;
+  border-color: var(--rose-primary);
+  transform: translateY(-3px);
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.stat-item strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  color: var(--rose-dark);
+  line-height: 1.1;
+}
+
+.stat-item span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--pink-light);
+}
+
+/* Hero Visual & Floating Motion */
+.hero-visual-box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image-frame {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 540px;
+  border-radius: 220px 220px 36px 36px;
+  padding: 12px;
+  background: linear-gradient(145deg, #ffffff, #ffd6e0);
+  box-shadow: var(--shadow-hover);
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 210px 210px 28px 28px;
+}
+
+.floating-glass-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--pink-light);
+  border-radius: 20px;
+  padding: 14px 20px;
+  box-shadow: 0 15px 35px rgba(140, 47, 69, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: floatCard 5s ease-in-out infinite alternate;
+}
+
+.top-card {
+  top: 55px;
+  left: -32px;
+}
+
+.bottom-card {
+  bottom: 28px;
+  right: -24px;
+  animation-delay: -2.5s;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rose-dark);
+}
+
+.dot-pink {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rose-primary);
+  box-shadow: 0 0 0 5px var(--pink-light);
+}
+
+.top-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--rose-dark);
+}
+
+.top-card small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.spark-icon {
+  color: var(--rose-primary);
+}
+
+@keyframes floatCard {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+/* ================= FEATURES STRIP ================= */
+.features-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  color: var(--rose-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-box h3 {
+  font-size: 1.35rem;
+  color: var(--rose-dark);
+  margin-bottom: 4px;
+}
+
+.feature-box p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ================= FEATURED FLOWERS ================= */
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+.sub-label {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--rose-primary);
+  margin-bottom: 6px;
+}
+
+.section-heading h2 {
+  font-size: 2.4rem;
+  color: var(--rose-dark);
+}
+
+.see-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--rose-primary);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: gap 0.25s ease;
+}
+
+.see-all-link:hover {
+  gap: 12px;
+}
+
+.flowers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 980px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-buttons,
+  .hero-stats {
+    justify-content: center;
+  }
+  .features-strip,
+  .flowers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .features-strip,
+  .flowers-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-image-frame {
+    height: 420px;
+  }
+  .top-card {
+    left: 10px;
+  }
+  .bottom-card {
+    right: 10px;
+  }
+}
